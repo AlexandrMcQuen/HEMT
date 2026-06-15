@@ -1,0 +1,18 @@
+{
+  "doi": "10.4231/D3086365H",
+  "temperature_c": 25.0,
+  "ids_params": {
+    "vth_v": -3.0433518259503196,
+    "idss_a": 1.0338847919796714,
+    "vgs_scale_v": 2.0,
+    "vknee_v": 2.2854535601845614,
+    "vsoft_v": 0.5,
+    "lambda_vds": 0.0,
+    "tau_ch_s": 2.5e-12
+  },
+  "fit_rmse_a": 0.03170374189208031,
+  "ids_max_meas_a": 0.84755,
+  "n_points": 867,
+  "source_zip": "D:\\HEMT\\data\\measurements\\variant3_mvsg\\10_4231_D3086365H.zip",
+  "note": "\u041f\u043e\u0434\u0433\u043e\u043d\u043a\u0430 hemt.model.dc_ids; \u043d\u0435 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b Verilog-A MVSG \u0438\u0437 params.txt"
+}

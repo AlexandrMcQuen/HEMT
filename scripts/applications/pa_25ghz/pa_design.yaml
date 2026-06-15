@@ -1,0 +1,31 @@
+# Двухкаскадный PA 20-30 ГГц (шаг 4.4)
+# Модели: models/library/gan/gan_4x25_hemt, gan_8x50_hemt
+
+name: pa_25ghz_demo
+freq_center_ghz: 25.0
+freq_sweep_ghz: [20.0, 22.5, 25.0, 27.5, 30.0]
+band_ghz: [20.0, 30.0]
+
+devices:
+  driver: gan_4x25
+  power: gan_8x50
+
+library:
+  driver_subckt: gan/gan_4x25_hemt.subckt
+  power_subckt: gan/gan_8x50_hemt.subckt
+
+targets:
+  gain_db: 18.0
+  p1db_out_dbm: 26.0
+  pae_pct: 2.0
+
+bias:
+  driver_vgs_v: -1.4
+  driver_vds_v: 8.0
+  power_vgs_v: -1.1
+  power_vds_v: 24.0
+
+matching:
+  input_network: "L-section, Z0=50 Ohm"
+  interstage_loss_db: 1.8
+  output_loss_db: 0.5

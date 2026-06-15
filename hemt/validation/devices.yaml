@@ -1,0 +1,35 @@
+# Каталог тестовых HEMT для верификации (глава 4, шаг 3.3).
+#
+# Каждый прибор — набор kit: open/short/thru/cold_fet/dut + измерительные данные.
+
+devices:
+  - id: gan_4x25
+    kit: gan_4x25
+    technology: gan_on_sic
+    description: "GaN-on-SiC, 4×25 µm — эталонный DUT"
+    geometry:
+      nf: 4
+      wf_um: 25.0
+      lg_um: 0.25
+    total_width_um: 100.0
+    vth_v: -2.8
+    cold_fet_yaml: gan_4x25_cold_fet.yaml
+    dut_yaml: gan_4x25_dut.yaml
+    structures_dir: structures
+    data_status: complete
+
+  - id: gan_8x50
+    kit: gan_8x50
+    technology: gan_on_sic
+    description: "GaN-on-SiC, 8×50 µm — увеличенная периферия"
+    geometry:
+      nf: 8
+      wf_um: 50.0
+      lg_um: 0.25
+    total_width_um: 400.0
+    vth_v: -2.8
+    cold_fet_yaml: gan_8x50_cold_fet.yaml
+    dut_yaml: gan_8x50_dut.yaml
+    structures_dir: structures
+    data_status: generated
+    scale_from: gan_4x25

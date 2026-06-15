@@ -1,0 +1,40 @@
+{
+  "name": "gan_8x50_cold_fet",
+  "technology": "gan_on_sic",
+  "geometry": {
+    "nf": 8,
+    "wf_um": 50.0,
+    "lg_um": 0.25
+  },
+  "vth_v": -2.8,
+  "netlist_params": {
+    "hemt_vth": -2.8,
+    "hemt_idss": 1.0,
+    "hemt_vscale": 0.55,
+    "hemt_vk": 2.5,
+    "hemt_lambda": 0.015,
+    "hemt_cgs": 9.199999999999997e-13,
+    "hemt_cgd": 3.1200000000000013e-13,
+    "hemt_cds": 1.6800000000000004e-13,
+    "hemt_rth": 2.1250000000158717,
+    "hemt_cth": 7.99999999997571e-07,
+    "hemt_alpha": 0.008
+  },
+  "library": {
+    "device_id": "gan_8x50",
+    "kit": "gan_8x50",
+    "technology": "gan_on_sic",
+    "toolkit_version": "0.1.0",
+    "published_utc": "2026-06-15T11:26:51.389399+00:00",
+    "extraction_stages": [
+      "dc_pulsed_iv",
+      "dc_traps",
+      "dc_thermal",
+      "sparams_deembed",
+      "sparams_parasitic",
+      "sparams_capacitance",
+      "hb_capacitance"
+    ],
+    "source": "mock"
+  }
+}

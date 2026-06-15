@@ -1,0 +1,6 @@
+# Mock-установка GaN 4x25 µm (шаг 3.1)
+name: mock_gan_4x25
+kit: gan_4x25
+mode: mock
+# data_root: null  # по умолчанию data/synthetic проекта
+# visa_vna_resource: TCPIP0::192.168.1.100::INSTR

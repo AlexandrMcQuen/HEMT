@@ -1,0 +1,27 @@
+# Каталог библиотеки компактных моделей HEMT (шаг 4.2).
+#
+# Пары JSON + .subckt в подкаталогах технологий.
+
+version: "0.1.0"
+
+technologies:
+  gan: GaN-on-SiC HEMT
+  gaas: GaAs pHEMT
+  inp: InP HEMT
+
+entries:
+  - id: gan_4x25
+    kit: gan_4x25
+    technology: gan
+    device_id: gan_4x25
+    json: gan/gan_4x25_hemt.json
+    subckt: gan/gan_4x25_hemt.subckt
+    description: "GaN 4x25 um — эталонная модель"
+
+  - id: gan_8x50
+    kit: gan_8x50
+    technology: gan
+    device_id: gan_8x50
+    json: gan/gan_8x50_hemt.json
+    subckt: gan/gan_8x50_hemt.subckt
+    description: "GaN 8x50 um — увеличенная периферия"

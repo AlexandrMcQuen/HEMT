@@ -1,0 +1,7 @@
+* Thermal RC: Rth=8.5 K/W, Cth=2.0000e-07 J/K
+.subckt THERMAL_RC pd tj ta
+Rth tj ta 8.500000e+00
+Cth tj ta 2.000000e-07
+Bdt tj ta I=V(pd)/8.500000e+00 - V(tj,ta)/8.500000e+00
+* Ids feedback: multiply intrinsic Ids by (1 - alpha*(V(tj)-V(ta)))
+.ends

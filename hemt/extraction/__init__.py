@@ -1,0 +1,148 @@
+"""
+Методы экстракции параметров HEMT — глава 2.
+
+Подмодули соответствуют разделам 2.1–2.6 диссертации.
+См. docs/chapter02_extraction.md
+"""
+
+from hemt.extraction.chapter2_pipeline import (
+    Chapter2PipelineResult,
+    run_synthetic_chapter2_pipeline,
+)
+from hemt.extraction.flowchart import (
+    draw_extraction_overview,
+    draw_measurement_branches,
+    save_chapter2_figures,
+)
+from hemt.extraction.capacitance import (
+    CapacitanceSet,
+    HarmonicTone,
+    LinearChargeModel,
+    caps_from_charge_derivatives,
+    caps_from_intrinsic_y,
+    extract_capacitances_from_cold,
+    harmonic_cap_extraction,
+    pi_caps_from_y,
+)
+from hemt.extraction.deembedding import (
+    DeembedResult,
+    align_networks,
+    cold_fet_deembed,
+    deembed_open_short,
+    deembed_osl,
+    intrinsic_y_open_short,
+)
+from hemt.extraction.parasitic_rlc import (
+    ParasiticExtractionResult,
+    extract_parasitic_elements,
+    extract_parasitic_from_networks,
+    extract_pad_capacitances,
+    extract_contact_resistances,
+    split_gate_inductance,
+    z_series_from_open_short,
+)
+from hemt.extraction.dambrine import (
+    DambrineResistances,
+    dambrine_extract_resistances,
+    fit_rs_rg_rch_from_current_sweep,
+)
+from hemt.extraction.traps import (
+    TrapDistribution,
+    TrapDistributionFit,
+    TrapFitResult,
+    TrapParams,
+    build_tau_grid_log,
+    estimate_ec_from_tau,
+    fit_gm_pulse_dispersion,
+    fit_gm_transient,
+    fit_trap_distribution_nnls,
+    fit_trap_params,
+    fit_trap_params_from_transient,
+    synthesize_multi_exponential_transient,
+    trap_time_constant,
+)
+from hemt.extraction.thermal import (
+    ThermalFitResult,
+    extract_thermal_combined,
+    extract_thermal_from_ir,
+    extract_thermal_from_pulsed_iv,
+    fit_thermal_rc_transient,
+)
+from hemt.extraction.test_structures import (
+    ColdBias,
+    GateGeometry,
+    StructureType,
+    SubstrateParams,
+    Technology,
+    TestStructure,
+    create_deembedding_kit,
+    describe_cold_fet_bias,
+    load_structure_config,
+    save_structure_config,
+    total_gate_width_um,
+    validate_structure,
+    write_deembedding_kit,
+)
+
+__all__ = [
+    "CapacitanceSet",
+    "Chapter2PipelineResult",
+    "ColdBias",
+    "DambrineResistances",
+    "DeembedResult",
+    "dambrine_extract_resistances",
+    "fit_rs_rg_rch_from_current_sweep",
+    "GateGeometry",
+    "HarmonicTone",
+    "LinearChargeModel",
+    "ParasiticExtractionResult",
+    "StructureType",
+    "SubstrateParams",
+    "ThermalFitResult",
+    "TrapDistribution",
+    "TrapDistributionFit",
+    "TrapFitResult",
+    "TrapParams",
+    "Technology",
+    "build_tau_grid_log",
+    "fit_trap_distribution_nnls",
+    "synthesize_multi_exponential_transient",
+    "TestStructure",
+    "align_networks",
+    "caps_from_charge_derivatives",
+    "caps_from_intrinsic_y",
+    "cold_fet_deembed",
+    "create_deembedding_kit",
+    "deembed_open_short",
+    "deembed_osl",
+    "describe_cold_fet_bias",
+    "draw_extraction_overview",
+    "draw_measurement_branches",
+    "estimate_ec_from_tau",
+    "extract_capacitances_from_cold",
+    "extract_contact_resistances",
+    "extract_pad_capacitances",
+    "extract_parasitic_elements",
+    "extract_parasitic_from_networks",
+    "fit_gm_pulse_dispersion",
+    "fit_gm_transient",
+    "extract_thermal_combined",
+    "extract_thermal_from_ir",
+    "extract_thermal_from_pulsed_iv",
+    "fit_thermal_rc_transient",
+    "fit_trap_params",
+    "fit_trap_params_from_transient",
+    "harmonic_cap_extraction",
+    "intrinsic_y_open_short",
+    "load_structure_config",
+    "pi_caps_from_y",
+    "run_synthetic_chapter2_pipeline",
+    "save_chapter2_figures",
+    "save_structure_config",
+    "split_gate_inductance",
+    "total_gate_width_um",
+    "trap_time_constant",
+    "validate_structure",
+    "write_deembedding_kit",
+    "z_series_from_open_short",
+]

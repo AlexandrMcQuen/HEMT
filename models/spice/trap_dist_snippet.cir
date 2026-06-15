@@ -1,0 +1,23 @@
+* Distributed trap model (5 levels)
+.subckt TRAP_DIST gi si
+Ctrap_1 q_trap_1 si 1.868183e-13  * Ec=0.270 eV, w=0.054, gate
+Rtrap_1 qss_trap_1 q_trap_1 1.286705e+07
+Btrap_1 qss_trap_1 si I=(0.0545)*tanh(V(gi,si)/0.350)
+Btrap_i1 gi si I=(V(qss_trap_1)-V(q_trap_1))/ 1.286705e+07
+Ctrap_2 q_trap_2 si 8.372617e-13  * Ec=0.295 eV, w=0.244, gate
+Rtrap_2 qss_trap_2 q_trap_2 7.551247e+06
+Btrap_2 qss_trap_2 si I=(0.2442)*tanh(V(gi,si)/0.350)
+Btrap_i2 gi si I=(V(qss_trap_2)-V(q_trap_2))/ 7.551247e+06
+Ctrap_3 q_trap_3 si 1.380411e-12  * Ec=0.320 eV, w=0.403, gate
+Rtrap_3 qss_trap_3 q_trap_3 1.204628e+07
+Btrap_3 qss_trap_3 si I=(0.4026)*tanh(V(gi,si)/0.350)
+Btrap_i3 gi si I=(V(qss_trap_3)-V(q_trap_3))/ 1.204628e+07
+Ctrap_4 q_trap_4 si 8.372617e-13  * Ec=0.345 eV, w=0.244, buffer
+Rtrap_4 qss_trap_4 q_trap_4 5.223742e+07
+Btrap_4 qss_trap_4 si I=(0.2442)*tanh(V(gi,si)/0.350)
+Btrap_i4 gi si I=(V(qss_trap_4)-V(q_trap_4))/ 5.223742e+07
+Ctrap_5 q_trap_5 si 1.868183e-13  * Ec=0.370 eV, w=0.054, buffer
+Rtrap_5 qss_trap_5 q_trap_5 6.157507e+08
+Btrap_5 qss_trap_5 si I=(0.0545)*tanh(V(gi,si)/0.350)
+Btrap_i5 gi si I=(V(qss_trap_5)-V(q_trap_5))/ 6.157507e+08
+.ends

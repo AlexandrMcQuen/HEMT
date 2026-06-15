@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "kit": "gan_4x25",
+    "structure": "gan_4x25_cold_fet",
+    "stages": [
+      "dc_pulsed_iv",
+      "dc_traps",
+      "dc_thermal",
+      "sparams_deembed",
+      "sparams_parasitic",
+      "sparams_capacitance",
+      "hb_capacitance"
+    ],
+    "source": "mock"
+  },
+  "parasitic": {
+    "rg_ohm": 1.5000000000000007,
+    "rd_ohm": 1.2000000000000006,
+    "rs_ohm": 0.0,
+    "cpg_f": 8.000000000000001e-14,
+    "cpd_f": 5.999999999999998e-14,
+    "cpgd_f": 5.000000000000001e-15,
+    "lg_total_h": 4.5e-11,
+    "lg_int_h": 2.4189601855456336e-26,
+    "lg_ext_h": 4.4999999999999974e-11,
+    "ld_h": 3.5e-11,
+    "f_res_hz": 39802500000.0
+  },
+  "capacitance_cold": {
+    "cgs_f": 2.3000000000000003e-13,
+    "cgd_f": 7.800000000000003e-14,
+    "cds_f": 4.1999999999999935e-14,
+    "vgs_v": -3.3,
+    "vds_v": 0.0,
+    "method": "intrinsic_y"
+  },
+  "capacitance_hb": {
+    "cgs_f": 2.3e-13,
+    "cgd_f": 7.800000000000002e-14,
+    "cds_f": 4.200000000000009e-14,
+    "vgs_v": -3.3,
+    "vds_v": 0.0,
+    "method": "harmonic_two_tone"
+  },
+  "trap": {
+    "params": {
+      "ec_ev": 0.26830895852795617,
+      "nt_m3": 7e+21,
+      "sigma_m2": 1.2e-20,
+      "nt_cm3": 7000000000000000.0,
+      "sigma_cm2": 1.2e-16
+    },
+    "tau_s": 2.2515944033366057e-06,
+    "gm_max_s": 0.056404433719490735,
+    "gm_min_s": 0.03791710548177438,
+    "rmse": 6.601360762803026e-14,
+    "method": "pulsed_iv_dispersion"
+  },
+  "thermal": {
+    "params": {
+      "rth_k_per_w": 8.500000000063487,
+      "cth_j_per_k": 1.9999999999939272e-07,
+      "tau_s": 1.7000000000075354e-06
+    },
+    "rmse": 3.3573216370444034e-12,
+    "method": "pulsed_iv+ir_transient",
+    "alpha_per_k": 0.008
+  }
+}

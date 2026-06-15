@@ -1,0 +1,28 @@
+name: gan_4x25_cold_fet
+structure_type: cold_fet
+technology: gan_on_sic
+substrate:
+  name: SiC_4H
+  thickness_um: 100.0
+  epsilon_r: 9.7
+geometry:
+  nf: 4
+  wf_um: 25.0
+  lg_um: 0.15
+port_map:
+  port1: gate
+  port2: drain
+  z0_ohm: 50.0
+vth_v: -2.8
+cold_bias:
+  vds_v: 0.0
+  vgs_v: -3.5
+  vth_v: -2.8
+  margin_v: 0.7
+deembedding_refs:
+  open: gan_4x25_open
+  short: gan_4x25_short
+  thru: gan_4x25_thru
+metadata:
+  wafer_id: synthetic
+  description: GaN-on-SiC HEMT, 4 пальца по 25 мкм, cold-FET для извлечения паразитов

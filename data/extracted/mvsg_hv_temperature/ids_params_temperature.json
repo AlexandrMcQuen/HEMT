@@ -1,0 +1,34 @@
+{
+  "doi": "10.4231/D3086365H",
+  "temperatures_c": [
+    -20.0,
+    25.0,
+    100.0
+  ],
+  "ids_params": {
+    "vth_v": -3.6465977185374996,
+    "idss_a": 1.0719246525309767,
+    "vgs_scale_v": 3.0,
+    "vknee_v": 2.261898968135473,
+    "vsoft_v": 0.08641132112867446,
+    "lambda_vds": 0.0019970485914869913,
+    "tau_ch_s": 2.5e-12,
+    "n_sub": 1.3,
+    "dibl_eta": 0.0070013268199605894,
+    "kt_v_per_k": -0.002525256841590854,
+    "t_ref_k": 298.15,
+    "mu_temp_exponent": 1.4914620639458955,
+    "theta_mob": 0.0,
+    "vbr_v": Infinity,
+    "breakdown_alpha": 0.5
+  },
+  "fit_rmse_log10": 0.05120972314613969,
+  "rmse_per_temperature": {
+    "-20.0": 0.05328782649640357,
+    "25.0": 0.04841270394282138,
+    "100.0": 0.05193224666542519
+  },
+  "n_points": 2517,
+  "source_zip": "D:\\HEMT\\data\\measurements\\variant3_mvsg\\10_4231_D3086365H.zip",
+  "method": "global_temperature_fit_with_kt_dibl"
+}

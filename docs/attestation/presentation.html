@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Аттестация — HEMT Toolkit</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    .reveal h1, .reveal h2 { text-transform: none; }
+    .reveal section img { max-height: 520px; border: 1px solid #ddd; }
+    .reveal .small { font-size: 0.55em; color: #555; }
+    .reveal .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; }
+    .reveal .formula-block { font-size: 0.85em; text-align: left; }
+    .reveal .tag { background: #e8f0fe; padding: 0.2em 0.6em; border-radius: 4px; font-size: 0.7em; }
+    .reveal ul.compact { font-size: 0.75em; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section>
+  <h2>Разработка SPICE-моделей GaN HEMT<br>и методов экстракции параметров</h2>
+  <p class="small">Отчёт за семестр · аттестация</p>
+  <p><span class="tag">HEMT Toolkit</span> <span class="tag">115 тестов</span> <span class="tag">MVSG-HV</span></p>
+</section>
+
+<section>
+  <h3>Прошлый семестр → этот семестр</h3>
+  <div class="two-col">
+    <div>
+      <p><strong>Было</strong></p>
+      <ul class="compact">
+        <li>UI: графики измерений</li>
+        <li>Ручная подгонка параметров</li>
+        <li>Конфликт с физикой</li>
+        <li>Нет формальной экстракции</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Стало</strong></p>
+      <ul class="compact">
+        <li>Физически обоснованная модель</li>
+        <li>Автоматическая экстракция</li>
+        <li>Верификация на MVSG-HV</li>
+        <li>Цикл до AWR Microwave Office</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>Полный цикл проекта</h3>
+  <img src="figures/full_cycle_pipeline.png" alt="pipeline">
+</section>
+
+<section>
+  <h3>Структура компактной модели</h3>
+  <div class="formula-block">
+    <p><strong>DC:</strong> \(I_{ds}(V_{gs}, V_{ds}, T)\) — подпорог, DIBL, \(\lambda\), насыщение, \(T\)</p>
+    <p><strong>Заряды:</strong> \(W(V_{gs},V_{ds})\) → \(Q_g, Q_d, C_{ij}\) (Максвелл)</p>
+    <p><strong>Паразиты:</strong> \(R_s, R_d, R_g, L_{g,int}, L_{g,ext}, C_{pg}, C_{pd}\)</p>
+    <p><strong>Динамика:</strong> ловушки \(N_t(\tau)\), тепло Foster \(R_i\!-\!C_i\)</p>
+  </div>
+</section>
+
+<section>
+  <h3>Ток стока (расширенная DC-модель)</h3>
+  <div class="formula-block">
+    \[
+    I_{ds} = I_{dss}(T)\cdot f_g(V_{ov})\cdot f_d(V_{ds})\cdot (1+\lambda V_{ds})
+    \]
+    \[
+    V_{th,eff} = V_{th}(T_{ref}) + K_t(T-T_{ref}) - \eta V_{ds}
+    \]
+    \[
+    V_{ov,eff} = n V_T \ln\!\left(1 + e^{V_{ov}/(nV_T)}\right)
+    \]
+    \[
+    f_d = \tanh\!\left(\frac{V_{ds}}{V_{knee}}\right)
+    \]
+  </div>
+</section>
+
+<section>
+  <h3>Зарядовая модель через коэнергию</h3>
+  <div class="formula-block">
+    \[
+    W(V_{gs}, V_{ds}) = W_0 \cdot \phi(V_{gs})\cdot \psi(V_{ds})
+    \]
+    \[
+    Q_g = \frac{\partial W}{\partial V_{gs}}, \quad
+    C_{gs} = \frac{\partial^2 W}{\partial V_{gs}^2}, \quad
+    C_{gd} = -\frac{\partial^2 W}{\partial V_{gs}\partial V_{ds}}
+    \]
+    \[
+    \frac{\partial C_{gs}}{\partial V_{ds}} = \frac{\partial C_{gd}}{\partial V_{gs}}
+    \quad\text{(симметрия Максвелла)}
+    \]
+  </div>
+</section>
+
+<section>
+  <h3>Симметрия Максвелла</h3>
+  <img src="figures/maxwell_symmetry.png" alt="maxwell">
+  <p class="small">Невязка \(|C_{gd}-C_{dg}| &lt; 10^{-30}\) Ф — 12 автотестов</p>
+</section>
+
+<section>
+  <h3>Экстракция \(R_s\) (Dambrine + самосогласование)</h3>
+  <div class="formula-block">
+    \[
+    Z_{22} \approx R_s + \frac{R_{ch}(I_g)}{2}, \quad
+    R_{ch} = \frac{V_{GS,knee}-V_{GS}}{I_d}
+    \]
+    <p>Режим: cold-FET, \(V_{gs} > V_{bi}\), \(V_{ds}=0\), S-параметры после деэмбеддинга</p>
+  </div>
+</section>
+
+<section>
+  <h3>Ловушки и тепло</h3>
+  <div class="formula-block">
+    \[
+    g_m(t) = g_{m0} + \sum_k \Delta g_k \, e^{-t/\tau_k}
+    \]
+    \[
+    \min_{\mathbf{x}\ge 0}\ \|\mathbf{A}\mathbf{x}-\mathbf{b}\|_2^2 + \alpha\|\mathbf{L}\mathbf{x}\|_2^2
+    \quad\text{(NNLS + Тихонов)}
+    \]
+    \[
+    \Delta T(t) = \sum_i R_{th,i}\left(1-e^{-t/\tau_i}\right) P_{diss}
+    \]
+  </div>
+</section>
+
+<section>
+  <h3>Pipeline экстракции</h3>
+  <img src="figures/ch02_pipeline_overview.png" alt="extraction">
+</section>
+
+<section>
+  <h3>Какие измерения нужны</h3>
+  <img src="figures/ch02_measurement_branches.png" alt="measurements">
+</section>
+
+<section>
+  <h3>Учтённые эффекты и режимы</h3>
+  <img src="figures/effects_modes_table.png" alt="effects">
+  <p class="small">Малый сигнал: \(g_m, C_{ij}\) · Большой сигнал: \(I_{ds}(V)\), тепло, ловушки</p>
+</section>
+
+<section>
+  <h3>Верификация: MVSG-HV (nanoHUB)</h3>
+  <ul class="compact">
+    <li>2517 точек, 3 температуры: −20 / +25 / +100 °C</li>
+    <li>\(V_{th}=-3{,}65\) В (эталон −3,9 В)</li>
+    <li>RMSE по \(\log_{10} I_d\): 5,1% → ~12,5% относительная ошибка</li>
+    <li>DOI: 10.4231/D3086365H</li>
+  </ul>
+</section>
+
+<section>
+  <h3>Id(Vgs), T = 25 °C</h3>
+  <img src="figures/mvsg_iv_vgs_25c.png" alt="iv vgs">
+</section>
+
+<section>
+  <h3>Id(Vds), T = 25 °C</h3>
+  <img src="figures/mvsg_iv_vds_25c.png" alt="iv vds">
+</section>
+
+<section>
+  <h3>Температурная зависимость</h3>
+  <img src="figures/mvsg_temperature_iv.png" alt="temperature">
+</section>
+
+<section>
+  <h3>Точность по температурам</h3>
+  <img src="figures/mvsg_rmse_temperature.png" alt="rmse">
+</section>
+
+<section>
+  <h3>Экспорт в AWR</h3>
+  <div class="formula-block">
+    <p><code>hemt-extract awr-build</code></p>
+    <p>→ <code>HEMT_MVSG_HV.subckt</code> + JSON параметров + инструкция импорта</p>
+    <p class="small">Синтетика + TCAD: round-trip тесты деэмбеддинга и экстракции</p>
+  </div>
+</section>
+
+<section>
+  <h3>Итог семестра</h3>
+  <ul class="compact">
+    <li>6 научных новизн (формулы + алгоритмы экстракции)</li>
+    <li>Автоматический pipeline вместо ручной подгонки</li>
+    <li>Внешняя верификация на публичных данных</li>
+    <li>Готовность к интеграции с TCAD и AWR</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Спасибо за внимание</h2>
+  <p class="small">Вопросы · docs/attestation/advisor_brief.md</p>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: 'slide',
+    width: 1280,
+    height: 720,
+  });
+</script>
+</body>
+</html>

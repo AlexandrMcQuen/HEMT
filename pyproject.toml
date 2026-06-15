@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hemt-toolkit"
+version = "0.1.0"
+description = "Методы экстракции и компактные SPICE-модели HEMT для МИС СВЧ"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "scikit-rf>=1.0",
+    "pyyaml>=6.0",
+    "pandas>=2.1",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+instruments = ["pyvisa>=1.13"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+hemt-extract = "hemt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hemt*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
